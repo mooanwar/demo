@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>NoorCare Medical &amp; Dental Clinic · Sample Website</title>
+  <style>
+    :root {
+      --bg: #f5f9fa;
+      --surface: #ffffff;
+      --ink: #0f1f26;
+      --muted: #526770;
+      --brand: #0c7b78;
+      --brand-dark: #075957;
+      --brand-soft: #e6f4f3;
+      --accent: #0ea5e9;
+      --border: #dce8ea;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(12, 42, 48, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      background: var(--ink);
+      color: #d7e6ea;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .topbar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), #13a89e);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .12s, background .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+    .lang-btn {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid #bde0de;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .hero {
+      padding: 56px 0 48px;
+      background: radial-gradient(circle at top right, #dff4f3 0%, transparent 55%), var(--bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      margin: 0 0 24px;
+      max-width: 560px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .trust-item strong { display: block; font-size: 18px; color: var(--brand-dark); }
+    .trust-item span { font-size: 12px; color: var(--muted); }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h3 { margin: 0 0 6px; font-size: 18px; }
+    .hero-card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .quick-slots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .slot-chip {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      background: #fafdfd;
+    }
+    .slot-chip b { display: block; color: var(--ink); }
+    .slot-chip span { color: var(--brand); font-weight: 600; font-size: 12px; }
+    section { padding: 52px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { margin: 0 0 6px; font-size: 28px; }
+    .sec-head p { margin: 0; color: var(--muted); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 31, 38, 0.04);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .doc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid #99d8d5;
+      border-color: var(--brand);
+    }
+    .auto-panel {
+      background: #0f1f26;
+      color: #e6f1f3;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .auto-panel h3 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+    .auto-panel .sub { color: #9cb6bf; font-size: 13px; margin: 0 0 16px; }
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #162b34;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .sheet-table th, .sheet-table td {
+      padding: 8px 10px;
+      text-align: start;
+      border-bottom: 1px solid #243f4b;
+    }
+    .sheet-table th { color: #8ad6d2; font-weight: 700; background: #12232b; }
+    .status-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .confirm-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--ok-bg);
+      color: #14532d;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+    }
+    .confirm-box.show { display: block; }
+    .auto-steps {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: #cfe3e8;
+    }
+    .auto-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #162b34;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+    footer {
+      background: var(--ink);
+      color: #b8ccd2;
+      padding: 36px 0;
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .sample-banner {
+      background: #fff8e6;
+      border-top: 1px solid #f5dfa6;
+      color: #6b5210;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .booking-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .trust-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span data-i18n="topHours">Open Sat–Thu · 9:00 AM – 9:00 PM · Same-Day Care</span>
+      <span data-i18n="topPhone">Appointments &amp; WhatsApp: +966 50 000 1234</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">
+        <span class="logo-badge">N</span>
+        <span data-i18n="brand">NoorCare Clinic</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#doctors" data-i18n="navDoctors">Doctors</a>
+        <a href="#book" data-i18n="navBook">Book Online</a>
+        <a href="#reviews" data-i18n="navReviews">Reviews</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="lang-btn" id="langToggle">العربية (RTL)</button>
+        <a class="btn btn-primary" href="#book" data-i18n="ctaBook">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill" data-i18n="heroPill">Modern Family, Dental &amp; Aesthetics Clinic</span>
+          <h1 data-i18n="heroTitle">Trusted Medical &amp; Dental Care with Instant Online Booking</h1>
+          <p class="lead" data-i18n="heroLead">Skip phone queues. Choose your specialist, pick an open slot, and receive instant WhatsApp &amp; email confirmation synced automatically to our clinic schedule.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#book" data-i18n="ctaBook">Book Appointment</a>
+            <a class="btn btn-outline" href="#services" data-i18n="ctaServices">Explore Services</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">
+              <strong>4.9 ★</strong>
+              <span data-i18n="trust1">1,400+ Patient Reviews</span>
+            </div>
+            <div class="trust-item">
+              <strong data-i18n="trust2Num">15 min</strong>
+              <span data-i18n="trust2">Average Wait Time</span>
+            </div>
+            <div class="trust-item">
+              <strong>100%</strong>
+              <span data-i18n="trust3">Major Insurance Accepted</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3 data-i18n="todayTitle">Today's Next Open Slots</h3>
+          <p data-i18n="todaySub">Live availability synced with our front-desk calendar.</p>
+          <div class="quick-slots">
+            <div class="slot-chip">
+              <b data-i18n="doc1Name">Dr. Layla Al-Mansoor</b>
+              <span data-i18n="slot1">Dental · Today 4:30 PM</span>
+            </div>
+            <div class="slot-chip">
+              <b data-i18n="doc2Name">Dr. Omar Haddad</b>
+              <span data-i18n="slot2">Family Med · Today 5:15 PM</span>
+            </div>
+            <div class="slot-chip">
+              <b data-i18n="doc3Name">Dr. Sara Nasser</b>
+              <span data-i18n="slot3">Dermatology · Tomorrow 10:00 AM</span>
+            </div>
+            <div class="slot-chip">
+              <b data-i18n="labTitle">Lab &amp; Diagnostics</b>
+              <span data-i18n="slot4">Walk-in · 9:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+          <a class="btn btn-primary" style="width:100%" href="#book" data-i18n="reserveNow">Reserve a Slot in 30 Seconds</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-i18n="svcHead">Medical &amp; Specialty Departments</h2>
+          <p data-i18n="svcSub">Comprehensive care under one roof with transparent pricing and digital records.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">+</div>
+            <h3 data-i18n="svc1T">Family &amp; General Medicine</h3>
+            <p data-i18n="svc1D">Routine checkups, chronic care management, vaccinations, and same-day sick visits for adults and children.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">★</div>
+            <h3 data-i18n="svc2T">Dental &amp; Orthodontics</h3>
+            <p data-i18n="svc2D">Digital X-rays, painless cleanings, whitening, veneers, implants, and clear aligners.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">✦</div>
+            <h3 data-i18n="svc3T">Dermatology &amp; Aesthetics</h3>
+            <p data-i18n="svc3D">Clinical skin consultations, laser treatments, HydraFacial, and personalized skincare plans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctors" style="background:#ffffff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-i18n="docHead">Meet Our Specialists</h2>
+          <p data-i18n="docSub">Board-certified physicians speaking English and Arabic.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3 data-i18n="doc1Name">Dr. Layla Al-Mansoor</h3>
+            <p data-i18n="doc1Role">Cosmetic &amp; Restorative Dentist · 11 yrs exp.</p>
+            <div class="doc-meta">
+              <span data-i18n="docLang">English · Arabic</span>
+              <button type="button" class="btn btn-outline pick-doc" data-doc="Dr. Layla Al-Mansoor — Dental" style="padding:7px 12px;font-size:13px" data-i18n="pickBtn">Select Doctor</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 data-i18n="doc2Name">Dr. Omar Haddad</h3>
+            <p data-i18n="doc2Role">Family Medicine Consultant · 14 yrs exp.</p>
+            <div class="doc-meta">
+              <span data-i18n="docLang">English · Arabic</span>
+              <button type="button" class="btn btn-outline pick-doc" data-doc="Dr. Omar Haddad — Family Medicine" style="padding:7px 12px;font-size:13px" data-i18n="pickBtn">Select Doctor</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 data-i18n="doc3Name">Dr. Sara Nasser</h3>
+            <p data-i18n="doc3Role">Dermatology &amp; Laser Specialist · 9 yrs exp.</p>
+            <div class="doc-meta">
+              <span data-i18n="docLang">English · Arabic</span>
+              <button type="button" class="btn btn-outline pick-doc" data-doc="Dr. Sara Nasser — Dermatology" style="padding:7px 12px;font-size:13px" data-i18n="pickBtn">Select Doctor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap booking-wrap">
+        <div class="card">
+          <div class="sec-head" style="margin-bottom:18px">
+            <h2 data-i18n="bookHead">Book Your Appointment</h2>
+            <p data-i18n="bookSub">Submit a test booking to see the automated Google Sheets &amp; reminder workflow on the right.</p>
+          </div>
+          <form id="clinicForm" class="form-grid">
+            <div class="field">
+              <label for="patientName" data-i18n="fName">Patient Full Name</label>
+              <input id="patientName" type="text" required placeholder="e.g. Tariq Al-Harbi">
+            </div>
+            <div class="field">
+              <label for="patientPhone" data-i18n="fPhone">WhatsApp / Phone</label>
+              <input id="patientPhone" type="tel" required placeholder="+966 55 123 4567">
+            </div>
+            <div class="field full">
+              <label for="doctorSelect" data-i18n="fDoctor">Department &amp; Doctor</label>
+              <select id="doctorSelect">
+                <option value="Dr. Layla Al-Mansoor — Dental">Dr. Layla Al-Mansoor — Dental &amp; Orthodontics</option>
+                <option value="Dr. Omar Haddad — Family Medicine">Dr. Omar Haddad — Family Medicine</option>
+                <option value="Dr. Sara Nasser — Dermatology">Dr. Sara Nasser — Dermatology &amp; Aesthetics</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="visitDate" data-i18n="fDate">Preferred Date</label>
+              <input id="visitDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="visitTime" data-i18n="fTime">Time Slot</label>
+              <select id="visitTime">
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:30 AM">11:30 AM</option>
+                <option value="04:30 PM">04:30 PM</option>
+                <option value="06:00 PM">06:00 PM</option>
+              </select>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="fSubmit">Confirm Appointment</button>
+            </div>
+          </form>
+          <div id="confirmBox" class="confirm-box" role="status"></div>
+        </div>
+
+        <aside class="auto-panel">
+          <h3 data-i18n="autoTitle">Live Automation Preview (Apps Script + Sheets)</h3>
+          <p class="sub" data-i18n="autoSub">Every booking automatically appends a row to Google Sheets, sends patient confirmation, and schedules a 24h reminder.</p>
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th data-i18n="thPatient">Patient</th>
+                <th data-i18n="thSlot">Slot</th>
+                <th data-i18n="thStatus">Status</th>
+              </tr>
+            </thead>
+            <tbody id="sheetBody">
+              <tr>
+                <td>#NC-104</td>
+                <td>Nadia K.</td>
+                <td>4:30 PM</td>
+                <td><span class="status-tag">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td>#NC-105</td>
+                <td>Faisal M.</td>
+                <td>5:15 PM</td>
+                <td><span class="status-tag">Confirmed</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="auto-steps">
+            <div class="auto-step">
+              <span data-i18n="step1">1. Google Sheet Row Append</span>
+              <span class="status-tag" id="stSheet">Ready</span>
+            </div>
+            <div class="auto-step">
+              <span data-i18n="step2">2. Confirmation Email &amp; Calendar Invite</span>
+              <span class="status-tag" id="stEmail">Ready</span>
+            </div>
+            <div class="auto-step">
+              <span data-i18n="step3">3. 24h WhatsApp / SMS Reminder</span>
+              <span class="status-tag" id="stSms">Scheduled</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-i18n="revHead">Patient Stories</h2>
+          <p data-i18n="revSub">Verified feedback from families and professionals.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <p data-i18n="rev1">"Booked online in 30 seconds and got my WhatsApp reminder the day before. Zero waiting at reception."</p>
+            <p style="margin-top:10px;font-weight:700;color:var(--ink)">— Reem A.</p>
+          </div>
+          <div class="card">
+            <p data-i18n="rev2">"Dr. Layla explained every step of my dental plan clearly in Arabic and English. Very clean clinic."</p>
+            <p style="margin-top:10px;font-weight:700;color:var(--ink)">— Khaled S.</p>
+          </div>
+          <div class="card">
+            <p data-i18n="rev3">"Our whole family comes here for checkups. Fast lab results sent straight to my email."</p>
+            <p style="margin-top:10px;font-weight:700;color:var(--ink)">— Sarah M.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <strong style="color:#fff" data-i18n="brand">NoorCare Clinic</strong>
+        <p data-i18n="footDesc">Modern family, dental &amp; dermatology care with automated online scheduling.</p>
+      </div>
+      <div>
+        <strong style="color:#fff" data-i18n="footHoursT">Clinic Hours</strong>
+        <p data-i18n="footHours">Saturday – Thursday: 9:00 AM – 9:00 PM</p>
+      </div>
+      <div>
+        <strong style="color:#fff" data-i18n="footLocT">Location</strong>
+        <p data-i18n="footLoc">Olaya Main Road, Building 42 · Free Valet Parking</p>
+      </div>
+    </div>
+  </footer>
+  <div class="sample-banner" data-i18n="sampleBanner">
+    Sample clinic website &amp; appointment automation demo built by Mo Anwar (Fictional clinic, live interactive UI).
+  </div>
+
+  <script>
+    const dateInput = document.getElementById('visitDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.value = today;
+    dateInput.min = today;
+
+    let rowNum = 106;
+    const form = document.getElementById('clinicForm');
+    const sheetBody = document.getElementById('sheetBody');
+    const confirmBox = document.getElementById('confirmBox');
+
+    document.querySelectorAll('.pick-doc').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('doctorSelect').value = btn.dataset.doc;
+        document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('patientName').value.trim();
+      const doc = document.getElementById('doctorSelect').value;
+      const date = document.getElementById('visitDate').value;
+      const time = document.getElementById('visitTime').value;
+      const id = `#NC-${rowNum++}`;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${id}</td><td>${name.replace(/</g,'&lt;')}</td><td>${time}</td><td><span class="status-tag">Synced</span></td>`;
+      sheetBody.prepend(tr);
+
+      document.getElementById('stSheet').textContent = 'Logged ' + id;
+      document.getElementById('stEmail').textContent = 'Sent';
+      document.getElementById('stSms').textContent = 'Queued 24h';
+
+      const isAr = document.documentElement.lang === 'ar';
+      confirmBox.textContent = isAr
+        ? `تم تأكيد الحجز ${id} للمريض ${name} مع ${doc} بتاريخ ${date} الساعة ${time}. تم تسجيل الموعد في Google Sheets.`
+        : `Booking ${id} confirmed for ${name} with ${doc} on ${date} at ${time}. Logged to Google Sheets & reminder scheduled.`;
+      confirmBox.classList.add('show');
+      form.reset();
+      dateInput.value = today;
+    });
+
+    const dict = {
+      ar: {
+        topHours: 'مفتوح السبت–الخميس · 9:00 صباحاً – 9:00 مساءً · مواعيد في نفس اليوم',
+        topPhone: 'للحجز والواتساب: 1234 000 50 966+',
+        brand: 'عيادات نور كير الطبية',
+        navServices: 'الأقسام',
+        navDoctors: 'الأطباء',
+        navBook: 'احجز موعدك',
+        navReviews: 'آراء المرضى',
+        ctaBook: 'احجز موعداً',
+        heroPill: 'عيادة متكاملة للأسرة والأسنان والجلدية',
+        heroTitle: 'رعاية طبية وتجميلية موثوقة مع حجز فوري أونلاين',
+        heroLead: 'تجاوز انتظار الهاتف. اختر الطبيب والوقت المناسب واحصل على تأكيد فوري عبر الواتساب والبريد مع مزامنة تلقائية لجدول العيادة.',
+        ctaServices: 'تصفح الأقسام',
+        trust1: 'أكثر من 1,400 تقييم إيجابي',
+        trust2Num: '15 دقيقة',
+        trust2: 'متوسط وقت الانتظار',
+        trust3: 'نقبل جميع شركات التأمين',
+        todayTitle: 'أقرب المواعيد المتاحة اليوم',
+        todaySub: 'مواعيد محدثة لحظياً مع مكتب الاستقبال.',
+        doc1Name: 'د. ليلى المنصور',
+        doc2Name: 'د. عمر حداد',
+        doc3Name: 'د. سارة ناصر',
+        labTitle: 'المختبر والتحاليل',
+        slot1: 'الأسنان · اليوم 4:30 م',
+        slot2: 'طب الأسرة · اليوم 5:15 م',
+        slot3: 'الجلدية · غداً 10:00 ص',
+        slot4: 'بدون موعد · 9:00 ص – 8:00 م',
+        reserveNow: 'احجز موعدك خلال 30 ثانية',
+        svcHead: 'الأقسام الطبية والتخصصية',
+        svcSub: 'رعاية متكاملة تحت سقف واحد بأسعار واضحة وملف طبي رقمي.',
+        svc1T: 'طب الأسرة والطب العام',
+        svc1D: 'فحوصات دورية، متابعة الأمراض المزمنة، التطعيمات، وزيارات اليوم نفسه للكبار والأطفال.',
+        svc2T: 'طب وتقويم الأسنان',
+        svc2D: 'أشعة رقمية، تنظيف بدون ألم، تبييض، فينيرز، زراعة الأسنان، والتقويم الشفاف.',
+        svc3T: 'الجلدية والليزر والتجميل',
+        svc3D: 'استشارات جلدية، جلسات ليزر، هيدرافيشل، وخطط عناية مخصصة للبشرة.',
+        docHead: 'نخبة الأطباء والاستشاريين',
+        docSub: 'أطباء معتمدون يتحدثون العربية والإنجليزية.',
+        doc1Role: 'استشارية تجميل وترميم الأسنان · خبرة 11 سنة',
+        doc2Role: 'استشاري طب الأسرة · خبرة 14 سنة',
+        doc3Role: 'أخصائية الجلدية والليزر · خبرة 9 سنوات',
+        docLang: 'العربية · الإنجليزية',
+        pickBtn: 'اختر الطبيب',
+        bookHead: 'احجز موعدك الآن',
+        bookSub: 'جرب إرسال حجز تجريبي لمشاهدة أتمتة Google Sheets والتنبيهات مباشرة على اليسار.',
+        fName: 'اسم المريض الكامل',
+        fPhone: 'رقم الواتساب / الجوال',
+        fDoctor: 'القسم والطبيب',
+        fDate: 'التاريخ المفضل',
+        fTime: 'الوقت المتاح',
+        fSubmit: 'تأكيد الموعد',
+        autoTitle: 'معاينة الأتمتة المباشرة (Apps Script + Sheets)',
+        autoSub: 'كل حجز يضيف صفاً تلقائياً في Google Sheets ويرسل تأكيداً للمريض مع جدولة تذكير قبل 24 ساعة.',
+        thPatient: 'المريض',
+        thSlot: 'الموعد',
+        thStatus: 'الحالة',
+        step1: '1. إضافة الموعد إلى Google Sheets',
+        step2: '2. إرسال تأكيد البريد ودعوة التقويم',
+        step3: '3. تذكير واتساب / SMS قبل 24 ساعة',
+        revHead: 'تجارب مرضانا',
+        revSub: 'آراء موثقة من العائلات والمراجعين.',
+        rev1: '"حجزت أونلاين خلال 30 ثانية ووصلني تذكير واتساب قبل الموعد بيوم. بدون أي انتظار في الاستقبال."',
+        rev2: '"د. ليلى شرحت لي خطة علاج الأسنان بوضوح بالعربية والإنجليزية. عيادة نظيفة ومرتبة جداً."',
+        rev3: '"عائلتنا كلها تراجع هنا للفحوصات الدورية. نتائج المختبر تصل مباشرة إلى بريدي الإلكتروني."',
+        footDesc: 'رعاية طبية حديثة للأسرة والأسنان والجلدية مع نظام حجز آلي.',
+        footHoursT: 'ساعات العمل',
+        footHours: 'السبت – الخميس: 9:00 صباحاً – 9:00 مساءً',
+        footLocT: 'الموقع',
+        footLoc: 'طريق العليا العام، مبنى 42 · مواقف مجانية',
+        sampleBanner: 'نموذج تجريبي لموقع عيادة وأتمتة المواعيد من تصميم محمد أنور (عيادة افتراضية، واجهة تفاعلية).'
+      }
+    };
+
+    const enSnapshot = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      enSnapshot[el.dataset.i18n] = el.textContent;
+    });
+
+    const toggleBtn = document.getElementById('langToggle');
+    toggleBtn.addEventListener('click', () => {
+      const toAr = document.documentElement.lang !== 'ar';
+      document.documentElement.lang = toAr ? 'ar' : 'en';
+      document.documentElement.dir = toAr ? 'rtl' : 'ltr';
+      toggleBtn.textContent = toAr ? 'English (LTR)' : 'العربية (RTL)';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        el.textContent = toAr ? (dict.ar[key] || enSnapshot[key]) : enSnapshot[key];
+      });
+    });
+  </script>
+</body>
+</html>

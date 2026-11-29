@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SummitLedger Advisory · B2B Consulting &amp; Accounting Sample</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --muted: #475569;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, sans-serif; color: var(--navy); background: var(--bg); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; gap: 16px; }
+    .logo { font-weight: 800; font-size: 19px; color: var(--navy); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--navy); color: #fbbf24; display: grid; place-items: center; font-weight: 900; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: var(--navy); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 9px; padding: 11px 18px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; }
+    .btn-dark { background: var(--navy); color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 64px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .tag { display: inline-block; background: rgba(251,191,36,0.15); color: #fcd34d; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 14px; }
+    h1 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 44px); line-height: 1.16; }
+    .hero p { color: #cbd5e1; font-size: 17px; margin: 0 0 24px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .kpi { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 14px; }
+    .kpi strong { display: block; font-size: 22px; color: #fcd34d; }
+    .kpi span { font-size: 12px; color: #cbd5e1; }
+    .hero-box { background: #fff; color: var(--navy); border-radius: 14px; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.28); }
+    .hero-box h3 { margin: 0 0 6px; }
+    .hero-box ul { margin: 12px 0 18px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .hero-box li { margin-bottom: 6px; }
+    section { padding: 56px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { margin: 0 0 6px; font-size: 28px; }
+    .sec-head p { margin: 0; color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .price { font-size: 28px; font-weight: 800; margin: 10px 0; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .card ul { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .card li { margin-bottom: 6px; }
+    .intake-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; }
+    .field input, .field select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 14px; }
+    .crm-box { background: var(--navy); color: #e2e8f0; border-radius: var(--radius); padding: 22px; }
+    .crm-box h3 { margin: 0 0 6px; color: #fff; }
+    .crm-box p { margin: 0 0 14px; font-size: 13px; color: #94a3b8; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; background: #1e293b; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: #fcd34d; background: #162032; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--ok-bg); color: var(--ok); }
+    .confirm { display: none; margin-top: 12px; background: var(--ok-bg); color: #14532d; padding: 12px; border-radius: 8px; font-size: 14px; }
+    .confirm.show { display: block; }
+    footer { background: var(--navy); color: #94a3b8; padding: 32px 0; font-size: 14px; }
+    .sample-banner { background: #fff8e6; border-top: 1px solid #f5dfa6; color: #6b5210; text-align: center; padding: 10px 16px; font-size: 13px; }
+    @media (max-width: 860px) {
+      .hero-grid, .intake-grid, .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#"><span class="logo-mark">S</span>SummitLedger Advisory</a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#book">Discovery Call</a>
+      </nav>
+      <a class="btn btn-dark" href="#book">Book Discovery Call</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">B2B Accounting, Tax &amp; Fractional CFO</span>
+        <h1>Financial Clarity &amp; Tax Strategy for Growing Companies</h1>
+        <p>We help service agencies, SaaS teams, and multi-location businesses automate monthly close, cut tax surprises, and forecast cash flow with confidence.</p>
+        <div class="kpis">
+          <div class="kpi"><strong>$42M+</strong><span>Client Revenue Advised</span></div>
+          <div class="kpi"><strong>140+</strong><span>Active SMB Clients</span></div>
+          <div class="kpi"><strong>99.4%</strong><span>On-Time Filings</span></div>
+        </div>
+      </div>
+      <div class="hero-box">
+        <h3>What Happens in Your Free 20-Min Audit</h3>
+        <ul>
+          <li>QuickBooks / Xero chart-of-accounts health check</li>
+          <li>Quarterly tax &amp; cash-runway gap review</li>
+          <li>Automated monthly P&amp;L + dashboard roadmap</li>
+        </ul>
+        <a class="btn btn-dark" style="width:100%" href="#book">Schedule Your Audit</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Core Advisory Services</h2>
+        <p>Structured monthly workflows built for busy founders and operations teams.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Monthly Bookkeeping &amp; Close</h3>
+          <p style="color:var(--muted);font-size:14px">Bank &amp; card reconciliation, AP/AR tracking, and clean accrual financials delivered by the 10th of each month.</p>
+        </div>
+        <div class="card">
+          <h3>Corporate Tax &amp; Compliance</h3>
+          <p style="color:var(--muted);font-size:14px">Proactive quarterly estimates, multi-state/VAT filings, and audit-ready documentation year-round.</p>
+        </div>
+        <div class="card">
+          <h3>Fractional CFO &amp; Dashboards</h3>
+          <p style="color:var(--muted);font-size:14px">13-week cash flow models, unit economics, and automated Google Sheets executive scorecards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Transparent Monthly Retainers</h2>
+        <p>Predictable fixed pricing with zero surprise hourly bills.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <strong>Essential Books</strong>
+          <div class="price">$450 <span>/ mo</span></div>
+          <ul>
+            <li>Monthly reconciliation (up to 2 accounts)</li>
+            <li>P&amp;L &amp; Balance Sheet package</li>
+            <li>Email support within 1 business day</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:var(--navy);box-shadow:0 10px 25px rgba(15,23,42,0.08)">
+          <strong>Growth Finance</strong>
+          <div class="price">$950 <span>/ mo</span></div>
+          <ul>
+            <li>Full accrual close + payroll sync</li>
+            <li>Quarterly tax planning &amp; filings</li>
+            <li>Live Google Sheets KPI dashboard</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Fractional CFO</strong>
+          <div class="price">$2,200 <span>/ mo</span></div>
+          <ul>
+            <li>Weekly cash-flow &amp; hiring models</li>
+            <li>Board/investor reporting deck</li>
+            <li>Dedicated Slack &amp; bi-weekly calls</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap intake-grid">
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:16px">
+          <h2>Book a Discovery Call</h2>
+          <p>Submit a test inquiry to see how leads auto-sync to our Google Sheets CRM.</p>
+        </div>
+        <form id="leadForm" class="form-grid">
+          <div class="field">
+            <label for="cName">Your Name</label>
+            <input id="cName" type="text" required placeholder="e.g. Daniel Carter">
+          </div>
+          <div class="field">
+            <label for="cCompany">Company</label>
+            <input id="cCompany" type="text" required placeholder="e.g. Northstar Logistics">
+          </div>
+          <div class="field">
+            <label for="cService">Primary Need</label>
+            <select id="cService">
+              <option value="Growth Finance ($950/mo)">Growth Finance ($950/mo)</option>
+              <option value="Essential Books ($450/mo)">Essential Books ($450/mo)</option>
+              <option value="Fractional CFO ($2,200/mo)">Fractional CFO ($2,200/mo)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cSlot">Call Slot</label>
+            <select id="cSlot">
+              <option value="Tue 11:00 AM">Tue 11:00 AM</option>
+              <option value="Wed 2:00 PM">Wed 2:00 PM</option>
+              <option value="Thu 10:30 AM">Thu 10:30 AM</option>
+            </select>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn btn-dark" style="width:100%">Request Discovery Call</button>
+          </div>
+        </form>
+        <div id="leadConfirm" class="confirm"></div>
+      </div>
+
+      <aside class="crm-box">
+        <h3>Automated Lead CRM (Google Sheets + Apps Script)</h3>
+        <p>New inquiries automatically create a CRM row, send a calendar invite, and alert the partner team.</p>
+        <table>
+          <thead>
+            <tr><th>Lead</th><th>Company</th><th>Package</th><th>Status</th></tr>
+          </thead>
+          <tbody id="crmBody">
+            <tr><td>Rachel V.</td><td>Apex Freight</td><td>Growth Finance</td><td><span class="badge">Call Booked</span></td></tr>
+            <tr><td>Samir H.</td><td>MedFlow Labs</td><td>Fractional CFO</td><td><span class="badge">Invited</span></td></tr>
+          </tbody>
+        </table>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <span><strong style="color:#fff">SummitLedger Advisory</strong> · Corporate Accounting &amp; CFO Services</span>
+      <span>hello@summitledger-sample.com</span>
+    </div>
+  </footer>
+  <div class="sample-banner">
+    Sample B2B consulting website &amp; automated lead CRM demo built by Mo Anwar (Fictional firm, live interactive UI).
+  </div>
+
+  <script>
+    const leadForm = document.getElementById('leadForm');
+    const crmBody = document.getElementById('crmBody');
+    const leadConfirm = document.getElementById('leadConfirm');
+    leadForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim().replace(/</g,'&lt;');
+      const comp = document.getElementById('cCompany').value.trim().replace(/</g,'&lt;');
+      const svc = document.getElementById('cService').value;
+      const slot = document.getElementById('cSlot').value;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${name}</td><td>${comp}</td><td>${svc.split(' (')[0]}</td><td><span class="badge">Synced</span></td>`;
+      crmBody.prepend(tr);
+      leadConfirm.textContent = `Discovery call requested for ${name} (${comp}) on ${slot}. Logged to Google Sheets CRM & calendar invite queued.`;
+      leadConfirm.classList.add('show');
+      leadForm.reset();
+    });
+  </script>
+</body>
+</html>

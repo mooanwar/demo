@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Appointment &amp; Google Sheets Automation Sandbox · Mo Anwar</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-soft: #dcfce7;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.55 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+    .head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .pill { display: inline-block; background: var(--green-soft); color: var(--green-dark); padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    h1 { margin: 0 0 4px; font-size: 28px; }
+    .sub { margin: 0; color: var(--muted); }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; }
+    .preset-btn { border: 1px solid var(--border); background: #fff; padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .preset-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .split { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 22px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+    .card h2 { margin: 0 0 4px; font-size: 19px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .field input, .field select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 14px; }
+    .btn { border: 0; border-radius: 9px; padding: 11px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 7px 12px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .console { background: #0f172a; color: #e2e8f0; border-radius: var(--radius); padding: 22px; box-shadow: 0 12px 30px rgba(15,23,42,0.16); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; background: #1e293b; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: #86efac; background: #162032; }
+    .new-row { background: rgba(22, 163, 74, 0.18); }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--green-soft); color: var(--green-dark); }
+    .preview-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; font-size: 13px; line-height: 1.65; white-space: pre-wrap; color: #e2e8f0; }
+    .flow-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .flow-step { background: #1e293b; border-radius: 8px; padding: 10px; font-size: 12px; }
+    .flow-step strong { display: block; color: #86efac; margin-bottom: 2px; }
+    @media (max-width: 900px) {
+      .split, .form-grid, .flow-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="pill">Google Sheets + Apps Script Automation Demo</span>
+        <h1>Appointment Booking → Live Sheet, Email &amp; Reminder</h1>
+        <p class="sub">Test how a website booking form automatically updates Google Sheets, sends client emails, and queues reminders.</p>
+      </div>
+      <div class="presets">
+        <button type="button" class="preset-btn active" data-preset="clinic">Dental Clinic</button>
+        <button type="button" class="preset-btn" data-preset="b2b">Consulting Firm</button>
+        <button type="button" class="preset-btn" data-preset="salon">Aesthetics &amp; Salon</button>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <h2 id="formTitle">Patient Appointment Form</h2>
+        <p class="sub" id="formSub">Simulates an embedded WordPress / web booking form connected to Google Apps Script.</p>
+        <form id="autoForm" class="form-grid">
+          <div class="field">
+            <label for="aName">Client Name</label>
+            <input id="aName" type="text" required value="Amina Khalid">
+          </div>
+          <div class="field">
+            <label for="aEmail">Email Address</label>
+            <input id="aEmail" type="email" required value="amina@example.com">
+          </div>
+          <div class="field">
+            <label for="aPhone">WhatsApp / Phone</label>
+            <input id="aPhone" type="tel" required value="+966 55 321 9876">
+          </div>
+          <div class="field">
+            <label for="aService">Service</label>
+            <select id="aService"></select>
+          </div>
+          <div class="field">
+            <label for="aDate">Date</label>
+            <input id="aDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="aTime">Time</label>
+            <select id="aTime">
+              <option>10:00 AM</option>
+              <option>12:30 PM</option>
+              <option selected>04:00 PM</option>
+              <option>06:30 PM</option>
+            </select>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn btn-green" style="width:100%">Run Automation (Submit Test Booking)</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="console">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="sheet">1. Google Sheet Log</button>
+          <button type="button" class="tab-btn" data-tab="email">2. Auto-Email Sent</button>
+          <button type="button" class="tab-btn" data-tab="wa">3. 24h WhatsApp / SMS</button>
+        </div>
+
+        <div id="tab-sheet" class="panel active">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Client</th><th>Service</th><th>Slot</th><th>Status</th></tr>
+            </thead>
+            <tbody id="logBody">
+              <tr><td>#BK-201</td><td>Hassan R.</td><td>Dental Checkup</td><td>10:00 AM</td><td><span class="tag">Confirmed</span></td></tr>
+              <tr><td>#BK-202</td><td>Lina T.</td><td>Teeth Whitening</td><td>01:30 PM</td><td><span class="tag">Confirmed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-email" class="panel">
+          <div class="preview-box" id="emailPreview">Submit a booking on the left to generate the live confirmation email preview.</div>
+        </div>
+
+        <div id="tab-wa" class="panel">
+          <div class="preview-box" id="waPreview">Submit a booking on the left to preview the 24-hour reminder message queued by Apps Script.</div>
+        </div>
+
+        <div class="flow-bar">
+          <div class="flow-step"><strong>Trigger: onFormSubmit</strong>Logs row + generates ID</div>
+          <div class="flow-step"><strong>MailApp / Calendar</strong>Sends confirmation + invite</div>
+          <div class="flow-step"><strong>Time-Driven Trigger</strong>Sends 24h reminder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const presets = {
+      clinic: {
+        title: 'Patient Appointment Form (Dental Clinic)',
+        services: ['Dental Checkup & Cleaning', 'Teeth Whitening', 'Orthodontic Consultation', 'Dermatology Consult']
+      },
+      b2b: {
+        title: 'Discovery Call Form (Consulting Firm)',
+        services: ['Tax & Bookkeeping Audit', 'Fractional CFO Call', 'Website Speed & SEO Review', 'Automation Scoping']
+      },
+      salon: {
+        title: 'Client Booking Form (Aesthetics & Salon)',
+        services: ['HydraFacial Session', 'Laser Consultation', 'Skin Rejuvenation', 'Express Care Package']
+      }
+    };
+
+    const aDate = document.getElementById('aDate');
+    aDate.value = new Date().toISOString().split('T')[0];
+
+    const svcSelect = document.getElementById('aService');
+    function loadPreset(key) {
+      const p = presets[key];
+      document.getElementById('formTitle').textContent = p.title;
+      svcSelect.innerHTML = p.services.map(s => `<option>${s}</option>`).join('');
+    }
+    loadPreset('clinic');
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadPreset(btn.dataset.preset);
+      });
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    let nextId = 203;
+    document.getElementById('autoForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = `#BK-${nextId++}`;
+      const name = document.getElementById('aName').value.trim().replace(/</g,'&lt;');
+      const email = document.getElementById('aEmail').value.trim();
+      const phone = document.getElementById('aPhone').value.trim();
+      const service = svcSelect.value;
+      const date = aDate.value;
+      const time = document.getElementById('aTime').value;
+
+      const tr = document.createElement('tr');
+      tr.className = 'new-row';
+      tr.innerHTML = `<td>${id}</td><td>${name}</td><td>${service}</td><td>${date} ${time}</td><td><span class="tag">Synced</span></td>`;
+      document.getElementById('logBody').prepend(tr);
+
+      document.getElementById('emailPreview').textContent =
+`To: ${email}
+Subject: Appointment Confirmed (${id}) — ${service}
+
+Hi ${name},
+
+Your appointment is confirmed!
+• Reference: ${id}
+• Service: ${service}
+• Date & Time: ${date} at ${time}
+
+A calendar invite has been attached automatically. Reply to this email if you need to reschedule.`;
+
+      document.getElementById('waPreview').textContent =
+`Scheduled 24h Reminder → ${phone}
+
+"Hi ${name}, friendly reminder for your ${service} appointment tomorrow (${date}) at ${time}. Ref: ${id}. Reply 1 to confirm or 2 to reschedule."`;
+    });
+  </script>
+</body>
+</html>
